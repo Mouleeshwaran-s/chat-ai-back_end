@@ -31,3 +31,5 @@ build/
 
 ### VS Code ###
 .vscode/
+# Local History for VS Code
+src/main/resources/credentials.json
