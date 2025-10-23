@@ -1,0 +1,34 @@
+# Build stage for local development
+build:
+  dockerfile: Dockerfile
+  target: builder
+
+# Production deployment
+services:
+  type: web
+  name: chatai
+  env: docker
+  buildCommand: docker build -t chatai .
+  startCommand: docker run -p $PORT:8080 chatai
+  envVars:
+    - key: SPRING_PROFILES_ACTIVE
+      value: prod
+    - key: CORS_ALLOWED_ORIGINS
+      value: https://your-frontend-url.com
+    - key: SPRING_R2DBC_URL
+      fromDatabase:
+        name: chatai-db
+        property: connectionString
+    - key: SPRING_R2DBC_USERNAME
+      fromDatabase:
+        name: chatai-db
+        property: user
+    - key: SPRING_R2DBC_PASSWORD
+      fromDatabase:
+        name: chatai-db
+        property: password
+
+databases:
+  - name: chatai-db
+    plan: free
+    ipAllowList: [] # Allow all IPs by default

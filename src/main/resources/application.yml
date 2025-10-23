@@ -1,0 +1,77 @@
+server:
+  port: ${X_ZOHO_CATALYST_LISTEN_PORT:9000}
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  main:
+    web-application-type: reactive
+
+  ai:
+    openai:
+        api-key: AIzaSyDjxFfV7OGeHMVWBD75WJ2blsGi9NzxKaM
+        chat:
+          base-url: https://generativelanguage.googleapis.com
+          completions-path: /v1beta/openai/chat/completions
+          options:
+            model: gemini-2.5-flash-lite
+    vectorstore:
+      qdrant:
+        host: 73a66c8c-ea39-4b1b-af33-8f5e449691d2.europe-west3-0.gcp.cloud.qdrant.io
+        port: 6334 # gRPC port (default for Qdrant Cloud)
+        api-key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.VebtPJQQmfU6SNoRKYL2NvRQeebVzcnSiC_yvvgwDhI
+        collection-name: vector-db
+        use-tls: true
+        initialize-schema: true
+    model:
+      embedding:
+        text: vertexai
+    # ollama:
+    #   base-url: http://localhost:11434
+    #   chat:
+    #     model: llama3.2:3b
+    #     options:
+    #       temperature: 0.7
+    #       top-p: 0.9
+
+    vertex:
+      embedding:
+        project-id: gen-lang-client-0508878061
+        location: us-central1
+        text:
+          options:
+            model: text-embedding-004
+
+  r2dbc:
+    url: r2dbc:postgresql://postgresql-chataimd.alwaysdata.net:5432/chataimd_database
+    username: chataimd
+    password: a6_W*@vjhRaf32B
+
+  sql:
+    init:
+      mode: never
+
+  datasource: # Optional - used only if schema.sql / data.sql should run with JDBC
+    url: jdbc:postgresql://postgresql-chataimd.alwaysdata.net:5432/chataimd_database
+    username: chataimd
+    password: a6_W*@vjhRaf32B
+    driver-class-name: org.postgresql.Driver
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    com.v1.chatAI.security: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security.web.access.intercept: DEBUG
+    org.springframework.security.access: DEBUG
+    org.springframework.security.authentication: DEBUG
+
+cors:
+  allowed-origins: http://localhost:4200,https://localhost:4200,https://chat-ai-50035006918.development.catalystappsail.in

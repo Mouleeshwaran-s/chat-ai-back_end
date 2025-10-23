@@ -1,0 +1,51 @@
+@host=https://chat-ai-50035006918.development.catalystappsail.in
+
+
+### Register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+{
+  "username": "user1",
+  "email": "user1@example.com",
+  "password": "Password123!"
+}
+
+### Login
+# @name session
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user1@example.com",
+  "password": "Password123!"
+}
+
+### Refresh Token
+POST http://localhost:8082/api/auth/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "YOUR_REFRESH_TOKEN"
+}
+
+### Get User Info
+GET {{host}}/api/users
+Authorization: Bearer {{session.token}}
+
+#### Get Current User Info
+GET {{host}}/api/users/me
+Authorization: Bearer {{session.token}}
+
+### Get UserName
+GET {{host}}/api/users/getName
+Authorization: Bearer {{session.token}}
+
+### Upload Document
+POST {{host}}/api/doc/upload
+Authorization: Bearer {{session.token}}
+
+file=@src/main/resources/doc/Installing the Progress Data Direct JDBC Driver for Oracle on Win.pdf
+
+# Get Chunks
+GET {{host}}/api/doc/search?query=windows
+Authorization: Bearer {{session.token}}

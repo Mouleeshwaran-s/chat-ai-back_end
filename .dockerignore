@@ -1,0 +1,55 @@
+# Dockerignore file for Spring Boot Application
+
+# Git files
+.git
+.gitignore
+.github
+
+# Build files
+target/
+!target/*.jar
+build/
+out/
+bin/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.settings/
+.project
+.classpath
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Local configuration files
+src/main/resources/application-local.yml
+src/main/resources/application-dev.yml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Documentation
+README.md
+LICENSE
+*.md
+!RENDER_DEPLOYMENT.md
+
+# Docker files (we need these)
+# !Dockerfile
+# !docker-compose.yml
+# !render.yaml

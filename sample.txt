@@ -1,0 +1,207 @@
+server:
+  port: "8082"
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  main:
+    web-application-type: reactive # ✅ Force WebFlux
+  http:
+    client:
+      factory: jdk
+  ai:
+    openai:
+      api-key: AIzaSyDjxFfV7OGeHMVWBD75WJ2blsGi9NzxKaM
+      chat:
+        base-url: https://generativelanguage.googleapis.com
+        completions-path: /v1beta/openai/chat/completions
+        options:
+          model: gemini-2.5-flash-lite
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/chatai_local
+    username: chatai
+    password: admin
+
+  sql:
+    init:
+      platform: postgres
+      mode: always
+
+  datasource: # ✅ Optional if you want schema.sql to run
+    url: jdbc:postgresql://localhost:5432/chatai_local
+    username: chatai
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    com.v1.chatAI.security: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security.web.access.intercept: DEBUG
+    org.springframework.security.access: DEBUG
+    org.springframework.security.authentication: DEBUG
+
+chutes:
+  api:
+    token: cpk_baee73dbc3ac453488015c14e4ef093a.0f43f4f406e851c4aa29f55650678f49.dnbDFxPj0W2bPSMLGZXGuiDaE1oOTRPS
+
+
+
+ psql -h localhost -U chatai -d chatai_local
+ \dt
+
+
+package com.ai.v1.chatAI.service;
+
+import com.ai.v1.chatAI.DAO.Chat;
+import com.ai.v1.chatAI.DTO.ChatRequestPayload;
+import com.ai.v1.chatAI.DTO.Message;
+import com.ai.v1.chatAI.DTO.ChatMessage;
+import com.ai.v1.chatAI.security.JwtTokenProvider;
+import java.util.List;
+import io.jsonwebtoken.Claims;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.chat.memory.InMemoryChatMemoryRepository;
+import org.springframework.ai.chat.memory.MessageWindowChatMemory;
+import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.ollama.OllamaChatModel;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
+
+@Service
+public class AiService {
+    @Autowired
+    private JwtTokenProvider jwtTokenProvider;
+    @Autowired
+    private ChatService chatService;
+    private static final Logger logger = LoggerFactory.getLogger(AiService.class);
+    private final OllamaChatModel chatModel;
+    private final InMemoryChatMemoryRepository memoryRepository;
+    @Value("classpath:templates/rag-prompt-template.st")
+    private Resource template;
+
+    @Autowired
+    public AiService(OllamaChatModel chatModel, InMemoryChatMemoryRepository memoryRepository) {
+        this.chatModel = chatModel;
+        this.memoryRepository = memoryRepository;
+    }
+
+    private ChatClient buildChatClient() {
+        ChatMemory memory = MessageWindowChatMemory.builder()
+                .chatMemoryRepository(memoryRepository)
+                .maxMessages(10)
+                .build();
+
+        return ChatClient.builder(chatModel)
+                .defaultAdvisors(MessageChatMemoryAdvisor.builder(memory).build())
+                .build();
+    }
+
+    public Flux<String> streamChat(Message message, String authHeader) {
+        String userEmail = getUserEmail(authHeader);
+        chatService.saveChat(new Chat(
+                message.getSession_id(),
+                message.getRequest_id(),
+                userEmail,
+                message.getMessages().getLast().getRole(),
+                message.getMessages().getLast().getContent(),
+                message.getIsText(),
+                message.getIsImage(),
+                message.getDate_time())).subscribe(saved -> logger.info("Chat saved: {}", saved),
+                        err -> logger.error("Failed to save chat", err));
+
+        logger.info("Preparing to send chat request to Ollama API");
+        logger.debug("Received messages: {}", message.getMessages());
+
+        ChatClient chatClient = buildChatClient();
+
+        // Get all messages from the conversation
+        var messages = message.getMessages();
+        String userMsg = messages.getLast().getContent();
+
+        // Create the prompt with conversation history context
+        PromptTemplate promptTemplate = new PromptTemplate(template);
+        Prompt prompt = promptTemplate.create(Map.of(
+                "input", userMsg,
+                "conversation_history", buildConversationHistory(messages)));
+
+        StringBuilder buffer = new StringBuilder();
+
+        return chatClient
+                .prompt(prompt)
+                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, message.getSession_id()))
+                .stream()
+                .content()
+                .map(chunk -> {
+                    buffer.append(chunk);
+                    // If you still want to emit only full lines:
+                    int lastNewline = buffer.lastIndexOf("\n");
+                    if (lastNewline != -1) {
+                        String toEmit = buffer.substring(0, lastNewline + 1);
+                        buffer.delete(0, lastNewline + 1);
+                        return toEmit;
+                    }
+                    return "";
+                })
+                .filter(s -> !s.isEmpty())
+                .concatWith(Mono.defer(() -> {
+                    // Emit any remaining text in the buffer on completion
+                    if (buffer.length() > 0) {
+                        return Mono.just(buffer.toString());
+                    }
+                    return Mono.empty();
+                }));
+    }
+
+    public String getUserEmail(String authHeader) {
+        String token = authHeader.replace("Bearer ", "");
+
+        // Get claims from token
+        Claims claims = jwtTokenProvider.getClaims(token);
+
+        return claims.getSubject();
+    }
+
+    /**
+     * Builds a formatted conversation history from a list of messages
+     */
+    private String buildConversationHistory(List<ChatMessage> messages) {
+        if (messages == null || messages.isEmpty()) {
+            return "";
+        }
+
+        StringBuilder history = new StringBuilder();
+        // Skip the last message as it's the current user input
+        for (int i = 0; i < messages.size() - 1; i++) {
+            ChatMessage msg = messages.get(i);
+            history.append(msg.getRole()).append(": ").append(msg.getContent()).append("\n");
+        }
+        return history.toString();
+    }
+
+}
+Key Difference Between DBs
+
+PGvector (Postgres extension) → easiest if you’re already using Postgres.
+
+Qdrant / Milvus / Weaviate → built for high-performance vector search.
+
+Pinecone / Azure AI Search → managed cloud solutions.
+
+Redis → if you already use Redis as cache, can add vector search.
+
+Chroma → lightweight, great for local/dev.

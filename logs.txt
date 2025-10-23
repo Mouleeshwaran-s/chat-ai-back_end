@@ -1,0 +1,240 @@
+chat-ai	22-10-2025 22:56:20:076 IST	stdout		2025-10-22T17:26:20.075Z  INFO 572 --- [ netty-shutdown] o.s.b.w.embedded.netty.GracefulShutdown  : Graceful shutdown complete
+chat-ai	22-10-2025 22:56:20:071 IST	stdout		2025-10-22T17:26:20.070Z  INFO 572 --- [ionShutdownHook] o.s.b.w.embedded.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+chat-ai	22-10-2025 22:55:18:696 IST	stdout		2025-10-22T17:25:18.695Z DEBUG 572 --- [tor-tcp-epoll-2] o.s.w.s.adapter.HttpWebHandlerAdapter    : [087c02e0-3] Completed 500 INTERNAL_SERVER_ERROR
+chat-ai	22-10-2025 22:55:18:672 IST	stdout		2025-10-22T17:25:18.671Z DEBUG 572 --- [tor-tcp-epoll-2] org.springframework.web.HttpLogging      : [087c02e0-3] Encoding [{timestamp=2025-10-22T17:25:18.627717351, status=500, error=Internal Server Error, message=Internal  (truncated)...]
+chat-ai	22-10-2025 22:55:18:653 IST	stdout		2025-10-22T17:25:18.651Z DEBUG 572 --- [tor-tcp-epoll-2] .s.w.r.r.m.a.ResponseEntityResultHandler : [087c02e0-3] Using 'application/json' given [*/*] and supported [application/json, application/*+json, application/x-ndjson, text/event-stream]
+chat-ai	22-10-2025 22:55:18:653 IST	stdout		2025-10-22T17:25:18.653Z DEBUG 572 --- [tor-tcp-epoll-2] .s.w.r.r.m.a.ResponseEntityResultHandler : [087c02e0-3] 0..1 [java.util.LinkedHashMap<?, ?>]
+chat-ai	22-10-2025 22:55:18:627 IST	stdout			at io.netty.channel.epoll.EpollEventLoop.processReady(EpollEventLoop.java:501)
+chat-ai	22-10-2025 22:55:18:627 IST	stdout			at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:868)
+chat-ai	22-10-2025 22:55:18:627 IST	stdout			at java.base/java.lang.Thread.run(Unknown Source)
+chat-ai	22-10-2025 22:55:18:627 IST	stdout			at io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:799)
+chat-ai	22-10-2025 22:55:18:627 IST	stdout			at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+chat-ai	22-10-2025 22:55:18:627 IST	stdout			at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+chat-ai	22-10-2025 22:55:18:627 IST	stdout			at io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:399)
+chat-ai	22-10-2025 22:55:18:627 IST	stdout			at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at reactor.netty.channel.ChannelOperations.onInboundNext(ChannelOperations.java:435)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:333)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at reactor.core.publisher.FluxMap$MapConditionalSubscriber.onNext(FluxMap.java:224)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at reactor.netty.channel.FluxReceive.drainReceiver(FluxReceive.java:292)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at reactor.netty.channel.ChannelOperationsHandler.channelRead(ChannelOperationsHandler.java:115)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at reactor.netty.channel.FluxReceive.onInboundNext(FluxReceive.java:401)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:455)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:290)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1357)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+chat-ai	22-10-2025 22:55:18:626 IST	stdout			at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onNext(FluxPeekFuseable.java:854)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxHandleFuseable$HandleFuseableSubscriber.onNext(FluxHandleFuseable.java:179)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxFilterFuseable$FilterFuseableConditionalSubscriber.onNext(FluxFilterFuseable.java:337)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxCreate$SerializedFluxSink.next(FluxCreate.java:163)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at io.r2dbc.postgresql.util.FluxDiscardOnCancel$FluxDiscardOnCancelSubscriber.onNext(FluxDiscardOnCancel.java:91)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onNext(FluxPeekFuseable.java:854)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at io.r2dbc.postgresql.client.ReactorNettyClient$Conversation.emit(ReactorNettyClient.java:696)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onNext(FluxPeekFuseable.java:854)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxDoFinally$DoFinallySubscriber.onNext(FluxDoFinally.java:113)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxHandle$HandleSubscriber.onNext(FluxHandle.java:129)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at io.r2dbc.postgresql.client.ReactorNettyClient$BackendMessageSubscriber.emit(ReactorNettyClient.java:948)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at io.r2dbc.postgresql.client.ReactorNettyClient$BackendMessageSubscriber.onNext(ReactorNettyClient.java:822)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxContextWrite$ContextWriteSubscriber.onNext(FluxContextWrite.java:107)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxHandle$HandleSubscriber.onNext(FluxHandle.java:129)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxCreate$BufferAsyncSink.drain(FluxCreate.java:880)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at io.r2dbc.postgresql.client.ReactorNettyClient$BackendMessageSubscriber.onNext(ReactorNettyClient.java:728)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxCreate$BufferAsyncSink.next(FluxCreate.java:805)
+chat-ai	22-10-2025 22:55:18:625 IST	stdout			at reactor.core.publisher.FluxMap$MapConditionalSubscriber.onNext(FluxMap.java:224)
+chat-ai	22-10-2025 22:55:18:624 IST	stdout			at reactor.core.publisher.ContextPropagation.lambda$contextRestoreForHandle$2(ContextPropagation.java:178)
+chat-ai	22-10-2025 22:55:18:624 IST	stdout			at io.r2dbc.postgresql.ExceptionFactory.handleErrorResponse(ExceptionFactory.java:132)
+chat-ai	22-10-2025 22:55:18:624 IST	stdout		Caused by: io.r2dbc.postgresql.ExceptionFactory$PostgresqlBadGrammarException: [42703] column tbl_users.email does not exist
+chat-ai	22-10-2025 22:55:18:624 IST	stdout			at io.r2dbc.postgresql.ExceptionFactory.createException(ExceptionFactory.java:65)
+chat-ai	22-10-2025 22:55:18:624 IST	stdout			at io.r2dbc.postgresql.ExceptionFactory.createException(ExceptionFactory.java:96)
+chat-ai	22-10-2025 22:55:18:623 IST	stdout				at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+chat-ai	22-10-2025 22:55:18:623 IST	stdout				at io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:399)
+chat-ai	22-10-2025 22:55:18:623 IST	stdout				at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+chat-ai	22-10-2025 22:55:18:623 IST	stdout				at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:868)
+chat-ai	22-10-2025 22:55:18:623 IST	stdout				at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+chat-ai	22-10-2025 22:55:18:623 IST	stdout				at io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:799)
+chat-ai	22-10-2025 22:55:18:623 IST	stdout				at io.netty.channel.epoll.EpollEventLoop.processReady(EpollEventLoop.java:501)
+chat-ai	22-10-2025 22:55:18:623 IST	stdout				at java.base/java.lang.Thread.run(Unknown Source)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:333)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1357)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:290)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:346)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at reactor.netty.channel.ChannelOperationsHandler.channelRead(ChannelOperationsHandler.java:115)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:455)
+chat-ai	22-10-2025 22:55:18:622 IST	stdout				at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.core.publisher.FluxCreate$BufferAsyncSink.next(FluxCreate.java:805)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at io.r2dbc.postgresql.client.ReactorNettyClient$BackendMessageSubscriber.onNext(ReactorNettyClient.java:822)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.core.publisher.FluxHandle$HandleSubscriber.onNext(FluxHandle.java:129)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.netty.channel.FluxReceive.drainReceiver(FluxReceive.java:292)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.netty.channel.FluxReceive.onInboundNext(FluxReceive.java:401)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.core.publisher.FluxHandle$HandleSubscriber.onNext(FluxHandle.java:129)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at io.r2dbc.postgresql.client.ReactorNettyClient$BackendMessageSubscriber.emit(ReactorNettyClient.java:948)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.netty.channel.ChannelOperations.onInboundNext(ChannelOperations.java:435)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.core.publisher.FluxCreate$BufferAsyncSink.drain(FluxCreate.java:880)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at io.r2dbc.postgresql.client.ReactorNettyClient$Conversation.emit(ReactorNettyClient.java:696)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.core.publisher.FluxMap$MapConditionalSubscriber.onNext(FluxMap.java:224)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.core.publisher.FluxDoFinally$DoFinallySubscriber.onNext(FluxDoFinally.java:113)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at io.r2dbc.postgresql.client.ReactorNettyClient$BackendMessageSubscriber.onNext(ReactorNettyClient.java:728)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onNext(FluxPeekFuseable.java:854)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at io.r2dbc.postgresql.util.FluxDiscardOnCancel$FluxDiscardOnCancelSubscriber.onNext(FluxDiscardOnCancel.java:91)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.core.publisher.FluxCreate$SerializedFluxSink.next(FluxCreate.java:163)
+chat-ai	22-10-2025 22:55:18:621 IST	stdout				at reactor.core.publisher.FluxMap$MapConditionalSubscriber.onNext(FluxMap.java:224)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxHandle$HandleSubscriber.onError(FluxHandle.java:213)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxUsingWhen$UsingWhenSubscriber.onError(FluxUsingWhen.java:368)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxFlatMap$FlatMapInner.onError(FluxFlatMap.java:994)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.MonoFlatMapMany$FlatMapManyInner.onError(MonoFlatMapMany.java:256)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxFlatMap$FlatMapMain.drainLoop(FluxFlatMap.java:612)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxFlatMap$FlatMapMain.checkTerminated(FluxFlatMap.java:846)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onNext(FluxPeekFuseable.java:854)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxFlatMap$FlatMapMain.innerError(FluxFlatMap.java:867)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxFlatMap$FlatMapMain.drain(FluxFlatMap.java:592)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxHandleFuseable$HandleFuseableSubscriber.onNext(FluxHandleFuseable.java:201)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxContextWrite$ContextWriteSubscriber.onNext(FluxContextWrite.java:107)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onNext(FluxPeekFuseable.java:854)
+chat-ai	22-10-2025 22:55:18:620 IST	stdout				at reactor.core.publisher.FluxFilterFuseable$FilterFuseableConditionalSubscriber.onNext(FluxFilterFuseable.java:337)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.Mono.subscribe(Mono.java:4576)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.FluxFilter$FilterConditionalSubscriber.onError(FluxFilter.java:291)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.FluxMap$MapSubscriber.onError(FluxMap.java:134)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.FluxFilter$FilterSubscriber.onError(FluxFilter.java:157)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:103)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.FluxMap$MapConditionalSubscriber.onError(FluxMap.java:265)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.Operators.error(Operators.java:198)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.MonoIgnoreElements$IgnoreElementsSubscriber.onError(MonoIgnoreElements.java:84)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.MonoError.subscribe(MonoError.java:53)
+chat-ai	22-10-2025 22:55:18:619 IST	stdout				at reactor.core.publisher.MonoDeferContextual.subscribe(MonoDeferContextual.java:55)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.FluxHandleFuseable$HandleFuseableSubscriber.onComplete(FluxHandleFuseable.java:239)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.MonoIgnoreElements$IgnoreElementsSubscriber.onSubscribe(MonoIgnoreElements.java:72)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.Mono.subscribe(Mono.java:4576)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.MonoSupplier$MonoSupplierSubscription.request(MonoSupplier.java:148)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.MonoSupplier.subscribe(MonoSupplier.java:48)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.FluxHandleFuseable$HandleFuseableSubscriber.request(FluxHandleFuseable.java:260)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.FluxHandleFuseable$HandleFuseableSubscriber.onSubscribe(FluxHandleFuseable.java:164)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.Mono.subscribe(Mono.java:4576)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.MonoIgnoreElements$IgnoreElementsSubscriber.onComplete(MonoIgnoreElements.java:89)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.subscribeNext(MonoIgnoreThen.java:265)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.MonoIgnoreThen.subscribe(MonoIgnoreThen.java:51)
+chat-ai	22-10-2025 22:55:18:618 IST	stdout				at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.onComplete(MonoIgnoreThen.java:204)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.subscribeNext(MonoIgnoreThen.java:241)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.subscribeNext(MonoIgnoreThen.java:265)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.FluxPeek$PeekSubscriber.onComplete(FluxPeek.java:260)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.onComplete(MonoIgnoreThen.java:204)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.Operators.complete(Operators.java:137)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.MonoEmpty.subscribe(MonoEmpty.java:46)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.Mono.subscribe(Mono.java:4576)
+chat-ai	22-10-2025 22:55:18:617 IST	stdout				at reactor.core.publisher.MonoIgnoreThen.subscribe(MonoIgnoreThen.java:51)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.core.publisher.Mono.subscribe(Mono.java:4576)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.onComplete(MonoIgnoreThen.java:210)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.pool.SimpleDequePool$QueuePoolRecyclerMono.subscribe(SimpleDequePool.java:901)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.onComplete(MonoIgnoreThen.java:210)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.pool.SimpleDequePool.maybeRecycleAndDrain(SimpleDequePool.java:547)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.core.publisher.Operators.complete(Operators.java:137)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onComplete(Operators.java:2230)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.pool.SimpleDequePool$QueuePoolRecyclerInner.onComplete(SimpleDequePool.java:788)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.core.publisher.MonoEmpty.subscribe(MonoEmpty.java:46)
+chat-ai	22-10-2025 22:55:18:616 IST	stdout				at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.subscribeNext(MonoIgnoreThen.java:241)
+chat-ai	22-10-2025 22:55:18:615 IST	stdout				at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:94)
+chat-ai	22-10-2025 22:55:18:615 IST	stdout				at reactor.core.publisher.Flux.lambda$onErrorResume$30(Flux.java:7406)
+chat-ai	22-10-2025 22:55:18:615 IST	stdout				at reactor.core.publisher.FluxPeek$PeekSubscriber.onComplete(FluxPeek.java:260)
+chat-ai	22-10-2025 22:55:18:615 IST	stdout				at reactor.core.publisher.FluxUsingWhen$RollbackInner.onComplete(FluxUsingWhen.java:480)
+chat-ai	22-10-2025 22:55:18:615 IST	stdout				at reactor.core.publisher.Flux.lambda$onErrorMap$29(Flux.java:7353)
+chat-ai	22-10-2025 22:55:18:615 IST	stdout				at reactor.core.publisher.FluxUsingWhen$UsingWhenSubscriber.deferredError(FluxUsingWhen.java:403)
+chat-ai	22-10-2025 22:55:18:615 IST	stdout				at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onComplete(Operators.java:2230)
+chat-ai	22-10-2025 22:55:18:614 IST	stdout			Suppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: 
+chat-ai	22-10-2025 22:55:18:614 IST	stdout				at org.springframework.r2dbc.connection.ConnectionFactoryUtils.convertR2dbcException(ConnectionFactoryUtils.java:253)
+chat-ai	22-10-2025 22:55:18:614 IST	stdout		Original Stack Trace:
+chat-ai	22-10-2025 22:55:18:614 IST	stdout		Error has been observed at the following site(s):
+chat-ai	22-10-2025 22:55:18:614 IST	stdout			*__checkpoint ⇢ Handler com.ai.v1.chatAI.controller.AuthenticationController#registerUser(RegisterRequest) [DispatcherHandler]
+chat-ai	22-10-2025 22:55:18:614 IST	stdout				at org.springframework.r2dbc.core.DefaultDatabaseClient.lambda$inConnectionMany$8(DefaultDatabaseClient.java:157)
+chat-ai	22-10-2025 22:55:18:613 IST	stdout		org.springframework.r2dbc.BadSqlGrammarException: executeMany; bad SQL grammar [SELECT tbl_users.id FROM tbl_users WHERE tbl_users.email = $1 LIMIT 1]
+chat-ai	22-10-2025 22:55:18:613 IST	stdout			at org.springframework.r2dbc.connection.ConnectionFactoryUtils.convertR2dbcException(ConnectionFactoryUtils.java:253)
+chat-ai	22-10-2025 22:55:18:610 IST	stdout		2025-10-22T17:25:18.609Z DEBUG 572 --- [tor-tcp-epoll-2] s.w.r.r.m.a.RequestMappingHandlerAdapter : [087c02e0-3] Using @ExceptionHandler com.ai.v1.chatAI.exception.GlobalExceptionHandler#handleGenericException(Exception)
+chat-ai	22-10-2025 22:55:18:475 IST	stdout		2025-10-22T17:25:18.472Z DEBUG 572 --- [or-http-epoll-2] org.springframework.web.HttpLogging      : [087c02e0-3] Decoded [com.ai.v1.chatAI.DTO.RegisterRequest@6c63ad8a]
+chat-ai	22-10-2025 22:55:18:470 IST	stdout		2025-10-22T17:25:18.470Z DEBUG 572 --- [     parallel-2] .r.m.a.RequestBodyMethodArgumentResolver : [087c02e0-3] 0..1 [com.ai.v1.chatAI.DTO.RegisterRequest]
+chat-ai	22-10-2025 22:55:18:463 IST	stdout		2025-10-22T17:25:18.460Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : matched
+chat-ai	22-10-2025 22:55:18:463 IST	stdout		2025-10-22T17:25:18.461Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.a.AuthorizationWebFilter       : Authorization successful
+chat-ai	22-10-2025 22:55:18:463 IST	stdout		2025-10-22T17:25:18.461Z DEBUG 572 --- [     parallel-2] a.DelegatingReactiveAuthorizationManager : Checking authorization on '/api/auth/register' using org.springframework.security.config.web.server.ServerHttpSecurity$AuthorizeExchangeSpec$Access$$Lambda$1337/0x00007f03bc7a4bb8@4c37e3d7
+chat-ai	22-10-2025 22:55:18:463 IST	stdout		2025-10-22T17:25:18.461Z DEBUG 572 --- [     parallel-2] s.w.r.r.m.a.RequestMappingHandlerMapping : [087c02e0-3] Mapped to com.ai.v1.chatAI.controller.AuthenticationController#registerUser(RegisterRequest)
+chat-ai	22-10-2025 22:55:18:463 IST	stdout		2025-10-22T17:25:18.460Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : Trying to match using PathMatcherServerWebExchangeMatcher{pattern='/api/auth/**', method=null}
+chat-ai	22-10-2025 22:55:18:463 IST	stdout		2025-10-22T17:25:18.460Z DEBUG 572 --- [     parallel-2] athPatternParserServerWebExchangeMatcher : Checking match of request : '/api/auth/register'; against '/api/auth/**'
+chat-ai	22-10-2025 22:55:18:463 IST	stdout		2025-10-22T17:25:18.463Z DEBUG 572 --- [     parallel-2] .r.m.a.RequestBodyMethodArgumentResolver : [087c02e0-3] Content-Type:application/json
+chat-ai	22-10-2025 22:55:18:460 IST	stdout		2025-10-22T17:25:18.460Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : No matches found
+chat-ai	22-10-2025 22:55:18:460 IST	stdout		2025-10-22T17:25:18.460Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : Trying to match using PathMatcherServerWebExchangeMatcher{pattern='/logout', method=POST}
+chat-ai	22-10-2025 22:55:18:460 IST	stdout		2025-10-22T17:25:18.460Z DEBUG 572 --- [     parallel-2] athPatternParserServerWebExchangeMatcher : Request 'POST /api/auth/register' doesn't match 'POST /logout'
+chat-ai	22-10-2025 22:55:18:459 IST	stdout		2025-10-22T17:25:18.459Z DEBUG 572 --- [     parallel-2] o.s.w.s.s.DefaultWebSessionManager       : Created new WebSession.
+chat-ai	22-10-2025 22:55:18:456 IST	stdout		2025-10-22T17:25:18.454Z DEBUG 572 --- [or-http-epoll-2] o.s.w.s.adapter.HttpWebHandlerAdapter    : [087c02e0-3] HTTP POST "/api/auth/register"
+chat-ai	22-10-2025 22:54:31:114 IST	stdout		2025-10-22T17:24:31.114Z DEBUG 572 --- [tor-tcp-epoll-2] o.s.w.s.adapter.HttpWebHandlerAdapter    : [6ab54aed-2] Completed 500 INTERNAL_SERVER_ERROR
+chat-ai	22-10-2025 22:54:31:113 IST	stdout		2025-10-22T17:24:31.113Z DEBUG 572 --- [tor-tcp-epoll-2] .s.w.r.r.m.a.ResponseEntityResultHandler : [6ab54aed-2] 0..1 [java.lang.String]
+chat-ai	22-10-2025 22:54:31:113 IST	stdout		2025-10-22T17:24:31.113Z DEBUG 572 --- [tor-tcp-epoll-2] org.springframework.web.HttpLogging      : [6ab54aed-2] Writing "An error occurred: executeMany; bad SQL grammar [SELECT tbl_users.id, tbl_users.email, tbl_users.use (truncated)..."
+chat-ai	22-10-2025 22:54:31:113 IST	stdout		2025-10-22T17:24:31.112Z DEBUG 572 --- [tor-tcp-epoll-2] .s.w.r.r.m.a.ResponseEntityResultHandler : [6ab54aed-2] Using 'text/plain;charset=UTF-8' given [*/*] and supported [text/plain;charset=UTF-8, text/event-stream, text/plain;charset=UTF-8, */*]
+chat-ai	22-10-2025 22:54:31:112 IST	stdout		Error? executeMany; bad SQL grammar [SELECT tbl_users.id, tbl_users.email, tbl_users.username, tbl_users.password FROM tbl_users WHERE tbl_users.email = $1]
+chat-ai	22-10-2025 22:54:30:968 IST	stdout		2025-10-22T17:24:30.965Z DEBUG 572 --- [or-http-epoll-3] org.springframework.web.HttpLogging      : [6ab54aed-2] Decoded [com.ai.v1.chatAI.DTO.LoginRequest@6ef883a3]
+chat-ai	22-10-2025 22:54:30:964 IST	stdout		2025-10-22T17:24:30.961Z DEBUG 572 --- [     parallel-1] s.w.r.r.m.a.RequestMappingHandlerMapping : [6ab54aed-2] Mapped to com.ai.v1.chatAI.controller.AuthenticationController#login(LoginRequest)
+chat-ai	22-10-2025 22:54:30:964 IST	stdout		2025-10-22T17:24:30.962Z DEBUG 572 --- [     parallel-1] .r.m.a.RequestBodyMethodArgumentResolver : [6ab54aed-2] Content-Type:application/json
+chat-ai	22-10-2025 22:54:30:964 IST	stdout		2025-10-22T17:24:30.960Z DEBUG 572 --- [     parallel-1] o.s.s.w.s.a.AuthorizationWebFilter       : Authorization successful
+chat-ai	22-10-2025 22:54:30:964 IST	stdout		2025-10-22T17:24:30.963Z DEBUG 572 --- [     parallel-1] .r.m.a.RequestBodyMethodArgumentResolver : [6ab54aed-2] 0..1 [com.ai.v1.chatAI.DTO.LoginRequest]
+chat-ai	22-10-2025 22:54:30:963 IST	stdout		2025-10-22T17:24:30.960Z DEBUG 572 --- [     parallel-1] athPatternParserServerWebExchangeMatcher : Checking match of request : '/api/auth/login'; against '/api/auth/**'
+chat-ai	22-10-2025 22:54:30:963 IST	stdout		2025-10-22T17:24:30.960Z DEBUG 572 --- [     parallel-1] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : Trying to match using PathMatcherServerWebExchangeMatcher{pattern='/api/auth/**', method=null}
+chat-ai	22-10-2025 22:54:30:963 IST	stdout		2025-10-22T17:24:30.960Z DEBUG 572 --- [     parallel-1] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : matched
+chat-ai	22-10-2025 22:54:30:963 IST	stdout		2025-10-22T17:24:30.960Z DEBUG 572 --- [     parallel-1] a.DelegatingReactiveAuthorizationManager : Checking authorization on '/api/auth/login' using org.springframework.security.config.web.server.ServerHttpSecurity$AuthorizeExchangeSpec$Access$$Lambda$1337/0x00007f03bc7a4bb8@4c37e3d7
+chat-ai	22-10-2025 22:54:30:962 IST	stdout		2025-10-22T17:24:30.960Z DEBUG 572 --- [     parallel-1] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : No matches found
+chat-ai	22-10-2025 22:54:30:962 IST	stdout		2025-10-22T17:24:30.960Z DEBUG 572 --- [     parallel-1] athPatternParserServerWebExchangeMatcher : Request 'POST /api/auth/login' doesn't match 'POST /logout'
+chat-ai	22-10-2025 22:54:30:959 IST	stdout		2025-10-22T17:24:30.959Z DEBUG 572 --- [     parallel-1] o.s.w.s.s.DefaultWebSessionManager       : Created new WebSession.
+chat-ai	22-10-2025 22:54:30:959 IST	stdout		2025-10-22T17:24:30.959Z DEBUG 572 --- [     parallel-1] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : Trying to match using PathMatcherServerWebExchangeMatcher{pattern='/logout', method=POST}
+chat-ai	22-10-2025 22:54:30:957 IST	stdout		2025-10-22T17:24:30.956Z DEBUG 572 --- [or-http-epoll-3] o.s.w.s.adapter.HttpWebHandlerAdapter    : [6ab54aed-2] HTTP POST "/api/auth/login"
+chat-ai	22-10-2025 22:53:48:874 IST	stdout		2025-10-22T17:23:48.873Z DEBUG 572 --- [tor-tcp-epoll-1] o.s.w.s.adapter.HttpWebHandlerAdapter    : [aad44f03-1] Completed 500 INTERNAL_SERVER_ERROR
+chat-ai	22-10-2025 22:53:48:846 IST	stdout		2025-10-22T17:23:48.846Z DEBUG 572 --- [tor-tcp-epoll-1] org.springframework.web.HttpLogging      : [aad44f03-1] Writing "An error occurred: executeMany; bad SQL grammar [SELECT tbl_users.id, tbl_users.email, tbl_users.use (truncated)..."
+chat-ai	22-10-2025 22:53:48:844 IST	stdout		2025-10-22T17:23:48.844Z DEBUG 572 --- [tor-tcp-epoll-1] .s.w.r.r.m.a.ResponseEntityResultHandler : [aad44f03-1] 0..1 [java.lang.String]
+chat-ai	22-10-2025 22:53:48:843 IST	stdout		2025-10-22T17:23:48.843Z DEBUG 572 --- [tor-tcp-epoll-1] .s.w.r.r.m.a.ResponseEntityResultHandler : [aad44f03-1] Using 'text/plain;charset=UTF-8' given [*/*] and supported [text/plain;charset=UTF-8, text/event-stream, text/plain;charset=UTF-8, */*]
+chat-ai	22-10-2025 22:53:48:837 IST	stdout		Error? executeMany; bad SQL grammar [SELECT tbl_users.id, tbl_users.email, tbl_users.username, tbl_users.password FROM tbl_users WHERE tbl_users.email = $1]
+chat-ai	22-10-2025 22:53:47:055 IST	stdout		2025-10-22T17:23:47.055Z DEBUG 572 --- [or-http-epoll-4] org.springframework.web.HttpLogging      : [aad44f03-1] Decoded [com.ai.v1.chatAI.DTO.LoginRequest@23db322c]
+chat-ai	22-10-2025 22:53:47:004 IST	stdout		2025-10-22T17:23:47.003Z DEBUG 572 --- [     parallel-2] .r.m.a.RequestBodyMethodArgumentResolver : [aad44f03-1] 0..1 [com.ai.v1.chatAI.DTO.LoginRequest]
+chat-ai	22-10-2025 22:53:46:917 IST	stdout		2025-10-22T17:23:46.916Z DEBUG 572 --- [     parallel-2] .r.m.a.RequestBodyMethodArgumentResolver : [aad44f03-1] Content-Type:application/json
+chat-ai	22-10-2025 22:53:46:897 IST	stdout		2025-10-22T17:23:46.897Z DEBUG 572 --- [     parallel-2] s.w.r.r.m.a.RequestMappingHandlerMapping : [aad44f03-1] Mapped to com.ai.v1.chatAI.controller.AuthenticationController#login(LoginRequest)
+chat-ai	22-10-2025 22:53:46:892 IST	stdout		2025-10-22T17:23:46.891Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.a.AuthorizationWebFilter       : Authorization successful
+chat-ai	22-10-2025 22:53:46:891 IST	stdout		2025-10-22T17:23:46.891Z DEBUG 572 --- [     parallel-2] a.DelegatingReactiveAuthorizationManager : Checking authorization on '/api/auth/login' using org.springframework.security.config.web.server.ServerHttpSecurity$AuthorizeExchangeSpec$Access$$Lambda$1337/0x00007f03bc7a4bb8@4c37e3d7
+chat-ai	22-10-2025 22:53:46:891 IST	stdout		2025-10-22T17:23:46.891Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : matched
+chat-ai	22-10-2025 22:53:46:887 IST	stdout		2025-10-22T17:23:46.887Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : Trying to match using PathMatcherServerWebExchangeMatcher{pattern='/api/auth/**', method=null}
+chat-ai	22-10-2025 22:53:46:887 IST	stdout		2025-10-22T17:23:46.887Z DEBUG 572 --- [     parallel-2] athPatternParserServerWebExchangeMatcher : Checking match of request : '/api/auth/login'; against '/api/auth/**'
+chat-ai	22-10-2025 22:53:46:884 IST	stdout		2025-10-22T17:23:46.884Z DEBUG 572 --- [     parallel-2] athPatternParserServerWebExchangeMatcher : Request 'POST /api/auth/login' doesn't match 'POST /logout'
+chat-ai	22-10-2025 22:53:46:884 IST	stdout		2025-10-22T17:23:46.884Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : No matches found
+chat-ai	22-10-2025 22:53:46:881 IST	stdout		2025-10-22T17:23:46.881Z DEBUG 572 --- [     parallel-2] o.s.s.w.s.u.m.OrServerWebExchangeMatcher : Trying to match using PathMatcherServerWebExchangeMatcher{pattern='/logout', method=POST}
+chat-ai	22-10-2025 22:53:46:872 IST	stdout		2025-10-22T17:23:46.871Z DEBUG 572 --- [     parallel-2] o.s.w.s.s.DefaultWebSessionManager       : Created new WebSession.
+chat-ai	22-10-2025 22:53:46:794 IST	stdout		2025-10-22T17:23:46.794Z DEBUG 572 --- [or-http-epoll-4] o.s.w.s.adapter.HttpWebHandlerAdapter    : [aad44f03-1] HTTP POST "/api/auth/login"
+chat-ai	22-10-2025 22:53:46:648 IST	stdout		2025-10-22T17:23:46.647Z  INFO 572 --- [           main] com.ai.v1.chatAI.ChatAiApplication       : Started ChatAiApplication in 9.361 seconds (process running for 10.255)
+chat-ai	22-10-2025 22:53:46:599 IST	stdout		2025-10-22T17:23:46.599Z  INFO 572 --- [           main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 9000 (http)
+chat-ai	22-10-2025 22:53:46:095 IST	stdout		2025-10-22T17:23:46.094Z DEBUG 572 --- [           main] o.s.w.s.adapter.HttpWebHandlerAdapter    : enableLoggingRequestDetails='false': form data and headers will be masked to prevent unsafe logging of potentially sensitive data
+chat-ai	22-10-2025 22:53:46:054 IST	stdout		2025-10-22T17:23:46.054Z DEBUG 572 --- [           main] o.s.w.r.r.m.a.ControllerMethodResolver   : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 @ExceptionHandler
+chat-ai	22-10-2025 22:53:46:001 IST	stdout		2025-10-22T17:23:46.001Z DEBUG 572 --- [           main] o.s.w.r.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+chat-ai	22-10-2025 22:53:45:979 IST	stdout		2025-10-22T17:23:45.978Z DEBUG 572 --- [           main] s.w.r.r.m.a.RequestMappingHandlerMapping : 20 mappings in 'requestMappingHandlerMapping'
+chat-ai	22-10-2025 22:53:45:889 IST	stdout		2025-10-22T17:23:45.888Z  INFO 572 --- [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+chat-ai	22-10-2025 22:53:44:697 IST	stdout		2025-10-22T17:23:44.697Z  WARN 572 --- [           main] io.qdrant.client.QdrantGrpcClient        : Failed to obtain server version. Unable to check client-server compatibility. Set checkCompatibility=false to skip version check.
+chat-ai	22-10-2025 22:53:39:907 IST	stdout		2025-10-22T17:23:39.907Z  INFO 572 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 243 ms. Found 5 R2DBC repository interfaces.
+chat-ai	22-10-2025 22:53:39:655 IST	stdout		2025-10-22T17:23:39.654Z  INFO 572 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+chat-ai	22-10-2025 22:53:37:980 IST	stdout		2025-10-22T17:23:37.980Z  INFO 572 --- [           main] com.ai.v1.chatAI.ChatAiApplication       : No active profile set, falling back to 1 default profile: "default"
+chat-ai	22-10-2025 22:53:37:973 IST	stdout		2025-10-22T17:23:37.970Z  INFO 572 --- [           main] com.ai.v1.chatAI.ChatAiApplication       : Starting ChatAiApplication v0.0.1-SNAPSHOT using Java 17.0.13 with PID 572 (/catalyst/chatAI-0.0.1-SNAPSHOT.jar started by catalyst in /catalyst)
+chat-ai	22-10-2025 22:53:37:822 IST	stdout		 :: Spring Boot ::                (v3.4.8)
+chat-ai	22-10-2025 22:53:37:822 IST	stdout		
+chat-ai	22-10-2025 22:53:37:821 IST	stdout		 \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+chat-ai	22-10-2025 22:53:37:821 IST	stdout		  '  |____| .__|_| |_|_| |_\__, | / / / /
+chat-ai	22-10-2025 22:53:37:821 IST	stdout		 =========|_|==============|___/=/_/_/_/
+chat-ai	22-10-2025 22:53:37:821 IST	stdout		
+chat-ai	22-10-2025 22:53:37:820 IST	stdout		
