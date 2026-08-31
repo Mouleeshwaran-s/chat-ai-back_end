@@ -33,3 +33,5 @@ build/
 .vscode/
 # Local History for VS Code
 src/main/resources/credentials.json
+# ignore the src/main/java/com/ai/v1/chatAI/config/CORSHeaderFilter.java
+src/main/java/com/ai/v1/chatAI/config/CORSHeaderFilter.java
